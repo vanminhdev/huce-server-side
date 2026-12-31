@@ -30,3 +30,7 @@ Kết quả là các dòng bắt đầu bằng `KQ`. Khi ghi số liệu, ghi k�
 | 15 | `python thuc_nghiem/tai/chay.py 15` | k6, .NET SDK 10, Node.js |
 
 Không chạy chương trình khác khi đo Chương 2, 7, 9, 10 và 15. Chương 9 và 15 dùng cùng một máy cho máy chủ và công cụ tạo tải, nên số liệu dùng để so sánh các phương án, không phải thông lượng tối đa.
+
+## Giấy phép
+
+Mã trong kho này theo giấy phép MIT, xem `LICENSE`.
