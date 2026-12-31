@@ -32,7 +32,7 @@ def k6(url, vus, kieu='', t=None):
     if not dong: sys.exit(r.stderr)
     return json.loads(dong[-1])
 def in_kq(ten, k, them=''):
-    print(f"KQ {ten}: {k['moiGiay']:.0f} yêu cầu/giây, trung vị {k['trungVi']:.1f} ms, p95 {k['p95']:.1f} ms, lỗi {k['loi']*100:.2f}% {them}", flush=True)
+    print(f"KQ {ten}: {k['moiGiay']:.0f} yêu cầu/giây, trung vị {k['trungVi']:.1f} ms, p95 {k['p95']:.1f} ms, lỗi {k['loi']*100:.2f}% {k['maLoi'] or ''} {them}", flush=True)
 
 def moi_truong():
     print('KQ môi trường:', platform.platform(), '|', os.cpu_count(), 'nhân logic')

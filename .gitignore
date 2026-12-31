@@ -106,3 +106,4 @@ desktop.ini
 # Riêng của kho này
 *.jar
 application-local.yml
+dependency-reduced-pom.xml
