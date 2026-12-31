@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/cuahang}
+    username: ${DB_USER:dev}
+    password: ${DB_PASSWORD}
+  mvc:
+    problemdetails:
+      enabled: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          authorities-claim-name: vai_tro
+          authority-prefix: ROLE_
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate.generate_statistics: true

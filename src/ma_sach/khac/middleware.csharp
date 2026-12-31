@@ -1,0 +1,6 @@
+app.Use(async (context, next) =>
+{
+    var ma = Guid.NewGuid().ToString();
+    context.Response.Headers["X-Request-Id"] = ma;
+    await next(context);
+});

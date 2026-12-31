@@ -1,0 +1,64 @@
+openapi: 3.1.0
+info: {title: API cửa hàng, version: 1.1.0}
+paths:
+  /api/don-hang:
+    post:
+      summary: Tạo đơn hàng
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/TaoDonHang'}
+      responses:
+        '201':
+          description: Đã tạo
+          headers:
+            Location: {schema: {type: string}}
+        '400': {$ref: '#/components/responses/Loi'}
+        '409': {$ref: '#/components/responses/Loi'}
+  /api/don-hang/{id}:
+    get:
+      summary: Lấy một đơn hàng
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer}}
+      responses:
+        '200':
+          description: Đơn hàng
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DonHang'}
+        '404': {description: Không tìm thấy}
+components:
+  responses:
+    Loi:
+      description: Lỗi theo RFC 9457
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            properties:
+              title: {type: string}
+              status: {type: integer}
+              detail: {type: string}
+  schemas:
+    DonHang:
+      type: object
+      required: [id, trangThai, tongTien]
+      properties:
+        id: {type: integer}
+        trangThai: {type: string, enum: [CHO_XU_LY, DA_THANH_TOAN, DA_HUY]}
+        tongTien: {type: integer, description: Đơn vị đồng}
+    TaoDonHang:
+      type: object
+      required: [dongHang]
+      properties:
+        dongHang:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items:
+            type: object
+            required: [sanPhamId, soLuong]
+            properties:
+              sanPhamId: {type: integer}
+              soLuong: {type: integer, minimum: 1, maximum: 99}

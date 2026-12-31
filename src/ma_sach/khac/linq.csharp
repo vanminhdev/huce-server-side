@@ -1,0 +1,12 @@
+public record DongHang(string MaSanPham, int SoLuong, long DonGia)
+{
+    public long ThanhTien => SoLuong * DonGia;
+}
+
+List<string> banChay = dongHang
+    .GroupBy(d => d.MaSanPham)
+    .Select(g => new { Ma = g.Key, Tong = g.Sum(d => d.ThanhTien) })
+    .OrderByDescending(x => x.Tong)
+    .Take(3)
+    .Select(x => x.Ma)
+    .ToList();

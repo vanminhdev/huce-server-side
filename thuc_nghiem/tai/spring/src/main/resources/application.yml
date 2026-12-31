@@ -1,0 +1,14 @@
+server:
+  port: ${PORT:8081}
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:55432/postgres
+    username: postgres
+    password: x
+    hikari:
+      initialization-fail-timeout: -1     # thực nghiệm Chương 15 không cần cơ sở dữ liệu
+      minimum-idle: 0
+  data:
+    redis:
+      port: 56379
+logging.level.root: warn

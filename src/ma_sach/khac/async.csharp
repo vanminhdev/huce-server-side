@@ -1,0 +1,8 @@
+static async Task<string> TrangChiTiet(Func<Task<string>> laySanPham,
+                                       Func<Task<string>> layDanhGia)
+{
+    Task<string> sanPham = laySanPham();
+    Task<string> danhGia = layDanhGia();
+    await Task.WhenAll(sanPham, danhGia);
+    return $"{await sanPham} | {await danhGia}";
+}

@@ -102,3 +102,7 @@ data-local/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Riêng của kho này
+*.jar
+application-local.yml
