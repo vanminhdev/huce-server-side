@@ -7,8 +7,10 @@ import json, os, pathlib, platform, shutil, subprocess, sys, time, urllib.reques
 os.chdir(pathlib.Path(__file__).parent)
 T = os.environ.get('THOI_GIAN', '20s')
 VUS = [int(x) for x in os.environ.get('VUS', '50,200,500,1000').split(',')]
+# Java trên Windows trả về tên cũ Asia/Saigon cho múi giờ Việt Nam; image postgres:18 không nhận tên này
+MUI_GIO = '-Duser.timezone=Asia/Ho_Chi_Minh'
 MVN = shutil.which('mvn') or sys.exit('Không thấy mvn')
-K6 = shutil.which('k6') or sys.exit('Không thấy k6')
+K6 = shutil.which('k6.exe' if os.name == 'nt' else 'k6') or sys.exit('Không thấy k6')
 
 def nen(cong, *lenh, **moi):
     p = subprocess.Popen(lenh, env={**os.environ, 'PORT': str(cong), **moi}, stdout=subprocess.DEVNULL)
@@ -43,7 +45,7 @@ def moi_truong():
 def chuong_15():
     subprocess.run(['dotnet', 'publish', '-c', 'Release', '-o', 'dotnet/out', 'dotnet/tai.csproj', '-v', 'q'], check=True)
     cham = nen(8080, 'node', 'node/dich_vu_cham.mjs')
-    jar = ['java', '-jar', 'spring/target/tai.jar']
+    jar = ['java', MUI_GIO, '-jar', 'spring/target/tai.jar']
     may = {'Spring Boot, luồng thường': (8081, jar, {}),
            'Spring Boot, virtual thread': (8081, jar + ['--spring.threads.virtual.enabled=true'], {}),
            'ASP.NET Core': (8082, ['dotnet', 'dotnet/out/tai.dll'], {}),
@@ -76,7 +78,7 @@ def chuong_9():
             insert into san_pham select g, 'Sản phẩm ' || g, g * 100 from generate_series(1, 100000) g;
             insert into danh_gia select 1 + g % 100000, 1 + g % 5 from generate_series(1, 5000000) g;
             create index on danh_gia (san_pham_id); vacuum analyze;""")
-        p = nen(8081, 'java', '-jar', 'spring/target/tai.jar')
+        p = nen(8081, 'java', MUI_GIO, '-jar', 'spring/target/tai.jar')
         goc = 'http://localhost:8081'
         k6(goc + '/san-pham/', 50, 'deu', '5s'); k6(goc + '/san-pham-dem/', 50, 'deu', '5s')
         for kieu in ('deu', 'tap-trung'):
