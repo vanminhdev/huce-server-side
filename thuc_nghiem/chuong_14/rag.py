@@ -6,14 +6,14 @@ Cần Docker và Ollama. Chạy:
   python rag.py --gia                   chạy thử chương trình bằng vectơ đếm từ, kết quả không dùng làm số liệu"""
 import csv, hashlib, json, math, os, pathlib, re, statistics, subprocess, sys, time, urllib.request
 os.chdir(pathlib.Path(__file__).parent)
-OLLAMA = os.environ.get('OLLAMA_HOST_URL', 'http://localhost:11434')
+OLLAMA = os.environ.get('OLLAMA_HOST_URL', 'http://127.0.0.1:11434')
 TEN = 'huce_ch14'
 if len(sys.argv) < 2: sys.exit(__doc__)
 MO_HINH, SINH = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else None)
 
 def goi(duong, than):
     yc = urllib.request.Request(OLLAMA + duong, json.dumps(than).encode(), {'Content-Type': 'application/json'})
-    return json.load(urllib.request.urlopen(yc, timeout=300))
+    return json.load(urllib.request.urlopen(yc, timeout=1800))
 def nhung(ds):
     if MO_HINH != '--gia': return goi('/api/embed', {'model': MO_HINH, 'input': ds})['embeddings']
     kq = []
@@ -67,6 +67,7 @@ try:
                 t = time.perf_counter()
                 r = goi('/api/generate', {'model': SINH, 'prompt': nhac, 'stream': False, 'options': {'temperature': 0}})
                 ghi.append([dai, cau, dung, r['response'].strip(), r.get('prompt_eval_count'), r.get('eval_count'), round(time.perf_counter() - t, 2), ''])
+                with open('tam.jsonl', 'a', encoding='utf-8') as f: f.write(json.dumps(ghi[-1], ensure_ascii=False) + '\n')  # giữ kết quả nếu dừng giữa chừng
         n = len(co)
         print(f'KQ ch14 đoạn tối đa {dai} từ: {len(doan)} đoạn, đúng trong 1 kết quả đầu {sum(h == 1 for h in hang)}/{n}, trong 5 kết quả đầu {sum(h > 0 for h in hang)}/{n}, trung vị {statistics.median(tg) * 1000:.0f} ms mỗi câu')
     if SINH:

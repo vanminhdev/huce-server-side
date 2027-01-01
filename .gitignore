@@ -107,3 +107,7 @@ desktop.ini
 *.jar
 application-local.yml
 dependency-reduced-pom.xml
+
+# Kết quả thô của thực nghiệm chương 14, cột cuối chấm tay
+thuc_nghiem/chuong_14/tra_loi.csv
+thuc_nghiem/chuong_14/tam.jsonl
