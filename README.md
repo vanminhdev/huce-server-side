@@ -10,9 +10,7 @@ Dự án Spring Boot chứa các đoạn mã trong sách, kiểm thử cho từn
 
 Cần JDK 25, Maven và Docker. Chạy kiểm thử: `mvn test`. Đã chạy ngày 31/12/2026 trên Linux với Spring Boot 4.2.1 và PostgreSQL 18.
 
-Trên Windows đặt múi giờ Việt Nam, Java dùng tên cũ `Asia/Saigon` và image `postgres:18` từ chối kết nối với lỗi `invalid value for parameter "TimeZone"`. `pom.xml` đã đặt múi giờ cho kiểm thử. Khi tự chạy ứng dụng, thêm `-Duser.timezone=Asia/Ho_Chi_Minh` vào lệnh `java`.
-
-Trên Windows đặt múi giờ Việt Nam, Java dùng tên múi giờ cũ `Asia/Saigon` và PostgreSQL trong image `postgres:18` từ chối kết nối với lỗi `invalid value for parameter "TimeZone": "Asia/Saigon"`. Thêm `-Duser.timezone=Asia/Ho_Chi_Minh` khi chạy: `java -Duser.timezone=Asia/Ho_Chi_Minh -jar target/cua-hang-1.0.0.jar`; với Maven, đặt biến môi trường `JAVA_TOOL_OPTIONS=-Duser.timezone=Asia/Ho_Chi_Minh`.
+Trên Windows đặt múi giờ Việt Nam, Java dùng tên múi giờ cũ `Asia/Saigon` và PostgreSQL trong image `postgres:18` từ chối kết nối với lỗi `invalid value for parameter "TimeZone": "Asia/Saigon"`. Thêm `-Duser.timezone=Asia/Ho_Chi_Minh` khi chạy: `java -Duser.timezone=Asia/Ho_Chi_Minh -jar target/cua-hang-1.0.0.jar`. Kiểm thử không cần làm gì thêm vì `pom.xml` đã đặt múi giờ; khi chạy bằng `mvn spring-boot:run`, đặt biến môi trường `JAVA_TOOL_OPTIONS=-Duser.timezone=Asia/Ho_Chi_Minh`.
 
 ## Thực nghiệm
 
